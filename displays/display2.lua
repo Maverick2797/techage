@@ -274,8 +274,9 @@ local function write_row(pos, payload, beduino)
 	nvm.text = nvm.text or {}
 
 	if beduino or type(payload) == "string" then
-		row = tonumber(payload:sub(1,1) or "1") or 1
-		str = payload:sub(2) or "oops"
+		local words = payload:split(" ")
+		row = tonumber(words[1]) or 1
+		str = (not words[2] and "oops" or table.concat(words, " ", 2))
 	else
 		str = tostring(payload.get("str")) or "oops"
 		row = tonumber(payload.get("row")) or 1
